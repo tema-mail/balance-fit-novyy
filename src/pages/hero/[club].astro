@@ -84,7 +84,7 @@ const cases = [
     <section class="bla-wrap hv3">
       <div class="hv3__text">
         <p class="bla-eyebrow hvx-eyebrow">{c.place}</p>
-        <h1 class="bla-h1 hv3__h1">{c.v3.h1}</h1>
+        <h1 class="bla-h1 hv3__h1">{c.v3.h1} <span class="hv3__price">{offer.price}</span></h1>
         <p class="hvx-sub">{c.v3.sub}</p>
         <dl class="hv3__facts">{c.v3.facts.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
         <div class="hvx-btns">

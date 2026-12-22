@@ -55,6 +55,7 @@
 /* Вариант 3: акция заголовком, справа большое фото клуба и лента зон */
 .hv3{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:32px}
 .hv3__h1{font-size:50px}
+.hv3__price{display:table;margin-top:12px;background:var(--green);color:#000;border-radius:18px;padding:4px 18px 8px;white-space:nowrap}
 .hv3__facts{display:flex;gap:28px;margin:26px 0 0;padding:0}
 .hv3__facts div{border-left:2px solid var(--green);padding-left:14px}
 .hv3__facts dt{font-size:30px;line-height:1.1}
@@ -76,6 +77,20 @@
 @media (max-width:640px){
   .hvx-case{margin-top:48px}
   .hv1{min-height:calc(100svh - 64px)}
+  /* На телефоне текст лежит на всём кадре – затемняем сильнее, фото остаётся видно сверху */
+  .hv1__shade{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 55%,rgba(0,0,0,.15) 85%)}
+  /* Варианты 2 и 3: фото клуба – первым, текст и кнопка под ним */
+  .hv2,.hv3{gap:20px;padding-top:16px}
+  .hv2__grid,.hv3__media{order:-1}
+  .hv2__grid{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:76px!important;gap:6px}
+  .hv2__tile--main{grid-column:1/-1!important;height:190px!important}
+  .hv2__tile:not(.hv2__tile--main){grid-column:auto!important}
+  .hv2__tile:not(.hv2__tile--main) figcaption{left:4px;right:4px;bottom:4px;font-size:10px;line-height:13px;padding:3px 4px;text-align:center}
+  .hv2__tile{border-radius:12px}
+  .hv3__img{aspect-ratio:16/9;border-radius:20px}
+  .hv3__strip{grid-template-columns:repeat(5,1fr)!important;gap:6px;overflow:visible!important}
+  .hv3__strip span{font-size:9px;line-height:12px;padding:2px 3px;left:3px;right:3px;bottom:3px}
+  .hv3__price{border-radius:14px;padding:2px 14px 6px}
   .hv1__in{padding-bottom:28px;gap:20px}
   .hv1__h1,.hv2__h1,.hv3__h1{font-size:34px}
   .hvx-sub{font-size:17px}
