@@ -90,7 +90,8 @@
   .hv2,.hv3{gap:20px;padding-top:16px}
   .hv2__grid,.hv3__media{order:-1}
   .hv2__grid{grid-template-columns:repeat(4,1fr);grid-template-rows:180px 76px;grid-auto-rows:76px;gap:6px}
-  .hv2__tile{border-radius:12px;grid-column:auto;grid-row:auto}
+  .hv2__tile{border-radius:12px}
+  .hv2__grid .hv2__tile:not(.hv2__tile--main){grid-column:auto;grid-row:2}
   .hv2__tile.hv2__tile--main{grid-column:1/5;grid-row:1/2}
   .hv2__tile:not(.hv2__tile--main) figcaption{left:4px;right:4px;bottom:4px;font-size:10px;line-height:13px;padding:3px 4px;text-align:center}
   .hv3__img{aspect-ratio:2/1;border-radius:20px}
