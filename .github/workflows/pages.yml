@@ -24,10 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # сайт живёт в подпапке deford2027.github.io/balance-fit/
+      # сайт живёт в подпапке <аккаунт>.github.io/<имя репо>/ (основной – balance-fit, зеркало tema-mail – balance-fit-novyy)
       - run: npm run build
         env:
-          PUBLIC_BASE: /balance-fit
+          PUBLIC_BASE: /${{ github.event.repository.name }}
       - name: Закрыть копию от поисковиков
         run: |
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
