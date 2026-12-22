@@ -1,0 +1,112 @@
+---
+/** Служебные страницы: три варианта главного экрана клуба на настоящих фото (владелец 22.12.2026).
+    /hero/imperial, /hero/abricosovo, /hero/admiral. ?v=1|2|3 – показать один вариант сразу под шапкой,
+    как он будет стоять на главной клуба. После выбора – перенести экран на главную, страницы удалить. */
+import Site from '../../layouts/Site.astro';
+import { heroClubs, offer, type HeroClub } from '../../data/hero-varianty';
+import '../../styles/hero-varianty.css';
+
+export function getStaticPaths() {
+  return Object.keys(heroClubs).map((club) => ({ params: { club } }));
+}
+const c: HeroClub = heroClubs[Astro.params.club as keyof typeof heroClubs];
+const others = Object.values(heroClubs).filter((o) => o.id !== c.id);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cases = [
+  { n: 1, t: 'Клуб на весь экран', d: 'Первое, что видит человек, – бассейн клуба во всю ширину. Заголовок под поисковый запрос «фитнес-клуб с бассейном» + улица, цена акции – отдельной плашкой.' },
+  { n: 2, t: 'Что внутри клуба', d: 'Слева – зачем идти именно сюда, справа – пять настоящих зон с подписями. Человек за секунду видит бассейн, залы, детский клуб и сауну.' },
+  { n: 3, t: 'Акция и клуб', d: 'Заголовок – сама акция с названием клуба, рядом здание или зал и лента зон. Для тех, кто пришёл с рекламы «39 000 ₽».' },
+];
+---
+<Site
+  title={`Главный экран ${c.name}: 3 варианта`}
+  description={`Варианты главного экрана клуба ${c.name}`}
+  club={c.id}
+  path={`hero/${c.id}`}
+>
+  <section class="bla-wrap hvx-intro" data-hvx-cap>
+    <h1 class="hvx-title">Главный экран {c.name}: 3 варианта</h1>
+    <p class="hvx-lead">Все фото – настоящие кадры клуба. Номер варианта открывает его отдельно, как он встанет на главную.</p>
+    <div class="hvx-nav">
+      {cases.map((k) => <a class="bla-btn bla-btn--ghost bla-btn--sm" href={`?v=${k.n}`}>Вариант {k.n} отдельно</a>)}
+      {others.map((o) => <a class="hvx-other" href={`/hero/${o.id}`}>{o.name} →</a>)}
+    </div>
+  </section>
+
+  <!-- Вариант 1: клуб на весь экран -->
+  <div class="hvx-case" data-v="1">
+    <div class="bla-wrap hvx-cap" data-hvx-cap><span class="hvx-n">Вариант 1</span><b>{cases[0].t}</b><p>{cases[0].d}</p></div>
+    <section class="hv1">
+      <img class="hv1__img" src={c.v1.photo.src} alt={c.v1.photo.alt} />
+      <div class="hv1__shade"></div>
+      <div class="bla-wrap hv1__in">
+        <div class="hv1__text">
+          <p class="bla-eyebrow hvx-eyebrow">{c.place}</p>
+          <h1 class="bla-h1 hv1__h1">{c.v1.h1}</h1>
+          <p class="hvx-sub">{c.v1.sub}</p>
+          <ul class="hvx-chips">{c.v1.chips.map((t) => <li>{t}</li>)}</ul>
+          <div class="hvx-btns">
+            <a class="bla-btn bla-btn--red" href={c.form}>Записаться на гостевой визит</a>
+            <a class="bla-btn bla-btn--ghost" href={c.cards}>Клубные карты</a>
+          </div>
+          <p class="hvx-meta">{c.hours.map((h) => <span>{h}</span>)}</p>
+        </div>
+        <div class="hvx-offer hv1__offer"><b>{offer.price}</b><span>{offer.what}:<br />{offer.note}</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Вариант 2: что внутри клуба -->
+  <div class="hvx-case" data-v="2">
+    <div class="bla-wrap hvx-cap" data-hvx-cap><span class="hvx-n">Вариант 2</span><b>{cases[1].t}</b><p>{cases[1].d}</p></div>
+    <section class="bla-wrap hv2">
+      <div class="hv2__text">
+        <p class="bla-eyebrow hvx-eyebrow">{c.place}</p>
+        <h1 class="bla-h1 hv2__h1">{c.v2.h1}</h1>
+        <p class="hvx-sub">{c.v2.sub}</p>
+        <p class="hv2__offer"><b>{offer.price}</b> – {offer.what}, {offer.note.toLowerCase()}</p>
+        <div class="hvx-btns">
+          <a class="bla-btn bla-btn--red" href={c.form}>Записаться на гостевой визит</a>
+          <a class="bla-btn bla-btn--ghost" href={c.cards}>Клубные карты</a>
+        </div>
+        <p class="hvx-meta">{c.hours.map((h) => <span>{h}</span>)}<span>{c.address}</span></p>
+      </div>
+      <div class="hv2__grid">
+        <figure class="hv2__tile hv2__tile--main"><img src={c.v2.main.src} alt={c.v2.main.alt} /><figcaption>{c.v2.main.cap}</figcaption></figure>
+        {c.v2.tiles.map((p) => <figure class="hv2__tile"><img src={p.src} alt={p.alt} loading="lazy" /><figcaption>{p.cap}</figcaption></figure>)}
+      </div>
+    </section>
+  </div>
+
+  <!-- Вариант 3: акция и клуб -->
+  <div class="hvx-case" data-v="3">
+    <div class="bla-wrap hvx-cap" data-hvx-cap><span class="hvx-n">Вариант 3</span><b>{cases[2].t}</b><p>{cases[2].d}</p></div>
+    <section class="bla-wrap hv3">
+      <div class="hv3__text">
+        <p class="bla-eyebrow hvx-eyebrow">{c.place}</p>
+        <h1 class="bla-h1 hv3__h1">{c.v3.h1}</h1>
+        <p class="hvx-sub">{c.v3.sub}</p>
+        <dl class="hv3__facts">{c.v3.facts.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+        <div class="hvx-btns">
+          <a class="bla-btn bla-btn--red" href={c.form}>Записаться на гостевой визит</a>
+          <a class="bla-btn bla-btn--ghost" href={c.cards}>Клубные карты</a>
+        </div>
+        <p class="hvx-meta">{c.hours.map((h) => <span>{h}</span>)}<span>{c.address}</span></p>
+      </div>
+      <div class="hv3__media">
+        <img class="hv3__img" src={c.v3.photo.src} alt={c.v3.photo.alt} />
+        <ul class="hv3__strip">{c.v3.strip.map((p) => <li><img src={p.src} alt={p.alt} loading="lazy" /><span>{p.cap}</span></li>)}</ul>
+      </div>
+    </section>
+  </div>
+  <div class="hvx-end"></div>
+
+  <script is:inline>
+    (function () {
+      var v = new URLSearchParams(location.search).get('v');
+      if (!/^[123]$/.test(v || '')) return;
+      document.documentElement.classList.add('hvx-one');
+      document.querySelectorAll('.hvx-case').forEach(function (el) { if (el.dataset.v !== v) el.remove(); });
+    })();
+  </script>
+</Site>
