@@ -10,3 +10,4 @@
   `npm ci` + `PUBLIC_BASE=/balance-fit npm run build` – 144 страницы за 4 с, без ошибок. Просмотр сборки (`astro preview`)
   отвечает 200 на главной, трёх клубах и внутренних, 404 на несуществующем. Живой Pages совпадает с последним коммитом 36f5fd1.
   `astro dev` падает по памяти (куча 2 ГБ за 15 с) – в ТЕХДОЛГ. Смотреть локально – через build + preview.
+- 22.12.2026 – Артём: «не нравятся главные экраны клуба, на главной показать сам клуб, по 3 варианта на клуб отдельной страницей, текст поменять». Сделаны /hero/imperial, /hero/abricosovo, /hero/admiral (подробно – РЕШЕНИЯ.md). Пуш в Deford2027/balance-fit по-прежнему запрещён (push:false у tema-mail) – показ с зеркала https://tema-mail.github.io/balance-fit-novyy/hero/imperial/ (репо tema-mail/balance-fit-novyy, remote `tema`). Ждём выбор варианта по каждому клубу.
