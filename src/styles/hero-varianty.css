@@ -82,12 +82,16 @@
   /* Варианты 2 и 3: фото клуба – первым, текст и кнопка под ним */
   .hv2,.hv3{gap:20px;padding-top:16px}
   .hv2__grid,.hv3__media{order:-1}
-  .hv2__grid{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:76px!important;gap:6px}
-  .hv2__tile--main{grid-column:1/-1!important;height:190px!important}
+  .hv2__grid{grid-template-columns:repeat(4,1fr)!important;grid-template-rows:180px 76px!important;grid-auto-rows:76px!important;gap:6px}
+  .hv2__tile--main{grid-column:1/-1!important;grid-row:1/2!important;height:auto!important}
   .hv2__tile:not(.hv2__tile--main){grid-column:auto!important}
   .hv2__tile:not(.hv2__tile--main) figcaption{left:4px;right:4px;bottom:4px;font-size:10px;line-height:13px;padding:3px 4px;text-align:center}
   .hv2__tile{border-radius:12px}
-  .hv3__img{aspect-ratio:16/9;border-radius:20px}
+  .hv3__img{aspect-ratio:2/1;border-radius:20px}
+  .hv3__h1{font-size:30px}
+  .hv3__price{margin-top:8px}
+  .hv3__facts{margin-top:18px}
+  .hv3 .hvx-btns{margin-top:22px}
   .hv3__strip{grid-template-columns:repeat(5,1fr)!important;gap:6px;overflow:visible!important}
   .hv3__strip span{font-size:9px;line-height:12px;padding:2px 3px;left:3px;right:3px;bottom:3px}
   .hv3__price{border-radius:14px;padding:2px 14px 6px}
