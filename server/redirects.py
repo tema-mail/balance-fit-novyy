@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
 """301 со старых адресов на страницы сайта.
 
-Источник сайта (Deford2027/permanent-makeup) был плоским HTML: privacy.html, terms.html, thanks.html.
-Ссылки на эти адреса могли разойтись (соцсети, мессенджеры, копия на GitHub Pages), поэтому
-на новом домене они ведут на свои страницы, а не в 404. Таблица – docs/karta-sayta.md.
+Balance: таблица «старый адрес Тильды → новый» ещё не составлена (site-map, до боя – docs/ТЕХДОЛГ.md, 24.12.2026).
+На стенде balance.deford.ru старых ссылок нет, поэтому таблица пуста и сервер переадресаций не делает.
 """
 
 # Ключ – старый путь без слеша на конце, значение – новый адрес.
-TILDA_REDIRECTS = {
-    "/index.html": "/",
-    "/privacy.html": "/privacy-policy/",
-    "/terms.html": "/terms/",
-    "/thanks.html": "/thanks/",
-}
+TILDA_REDIRECTS: dict[str, str] = {}
 
 
 def target(path: str) -> str | None:
