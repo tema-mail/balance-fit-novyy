@@ -9,6 +9,7 @@ import Quiz from '../../components/Quiz.astro';
 import BrandFooter from '../../components/BrandFooter.astro';
 import PromoPopup from '../../components/PromoPopup.astro';
 import '../../styles/motion.css';
+import { markAdmiral } from '../../lib/admiral-blocks';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -22,7 +23,8 @@ const popups: Record<string, string> = {
   '#popup:card-4-adm': '/admiral/cards',
 };
 
-let html = block
+/* Секции получают метки блоков редактора (lib/admiral-blocks.ts) */
+let html = markAdmiral(block)
   .replaceAll('https://static.tildacdn.com/', '/_t/static/')
   .replace(/href="(#popup:[\w-]+)"/g, (_, hook) => `href="${popups[hook] ?? '#bla-guest'}"`)
   .replace(/(href|src|data-bg)="\/(?!\/)/g, `$1="${base}/`)

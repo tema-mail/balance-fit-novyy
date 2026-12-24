@@ -1,6 +1,7 @@
 ---
 /** Выбор клуба – главная сети. Тексты, фото и ссылки – со страницы Тильды (/old/index). */
 import Site from '../layouts/Site.astro';
+import Blk from '../components/Blk.astro';
 import { apps } from '../data/clubs';
 import ClubsMap from '../components/ClubsMap.astro';
 
@@ -17,6 +18,7 @@ const brands = [
 ];
 ---
 <Site title="Сеть фитнес-клубов Balance" description="Добро пожаловать в сеть фитнес-клубов Balance! Мы предлагаем широкий спектр услуг для здоровья и фитнеса, чтобы помочь вам достичь своих целей. Присоединяйтесь к нам сегодня и начните путь к здоровому образу жизни вместе с Balance!" path="index">
+  <Blk id="clubs" name="Выбор клуба">
   <section class="bla-wrap bla-sec--sm">
     <p class="bla-eyebrow">Сеть фитнес-клубов Balance</p>
     <h1 class="bla-h1">Выбери свой клуб</h1>
@@ -33,7 +35,9 @@ const brands = [
       ))}
     </div>
   </section>
+  </Blk>
 
+  <Blk id="brands" name="Свобода заниматься собой">
   <section class="bla-wrap bla-sec">
     <div class="bla-brands" data-gal data-gal-auto>
       <div class="bla-brands__text">
@@ -56,6 +60,7 @@ const brands = [
       <div class="bla-dots bla-brands__dots" data-gal-dots></div>
     </div>
   </section>
+  </Blk>
 
-  <ClubsMap />
+  <Blk id="map" name="Карта клубов"><ClubsMap /></Blk>
 </Site>
