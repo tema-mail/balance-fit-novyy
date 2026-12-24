@@ -14,7 +14,7 @@ grep -q 'noindex' dist/index.html || fail "стенд должен быть за
 python3 -I -m py_compile server/*.py || fail "серверный код не компилируется"
 python3 server/tests/test_pages.py >/dev/null || fail "тест групп страниц"
 # 2. Заливка: сборка и код; данные и секреты не трогаем
-ssh $HOST "mkdir -p /opt/balance/app /opt/balance/web /opt/balance/data/app-data && chown -R 10520:10520 /opt/balance/data && chmod 750 /opt/balance/data && test -f /opt/balance/lead.env" \
+ssh $HOST "mkdir -p /opt/balance/app/data /opt/balance/web /opt/balance/data/app-data && chown -R 10520:10520 /opt/balance/data && chmod 750 /opt/balance/data && test -f /opt/balance/lead.env" \
   || fail "на сервере нет /opt/balance/lead.env"
 rsync -az --delete dist/ $HOST:/opt/balance/web/
 rsync -az --delete --exclude='__pycache__' --exclude='data/' --exclude='tests/' server/ $HOST:/opt/balance/app/
