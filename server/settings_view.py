@@ -98,7 +98,7 @@ def _about(data: dict, site: str) -> str:
 <input type="hidden" name="act" value="about">
 {_field("site_name", "Название", data.get("site_name") or "")}
 {_field("site_about", "Чем занимается", data.get("site_about") or "",
-        hint="Одна строка: кому и что продаём. Например «мастер перманентного макияжа, Краснодар».")}
+        hint="Одна строка: кому и что продаём. Например «сеть фитнес-клубов, Краснодар».")}
 <div class="row"><button class="save" type="submit">Сохранить</button></div></form>
 <div class="facts">
 <div><span>Адрес сайта</span><a href="{E(site)}" target="_blank" rel="noopener">{E(site)}</a></div>

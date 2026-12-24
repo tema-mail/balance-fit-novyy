@@ -31,7 +31,7 @@ import pathlib
 import re
 import tempfile
 
-PATH = pathlib.Path(os.environ.get("SITE_SETTINGS", os.path.join(os.environ.get("DATA_DIR", "/opt/angela-pmu-data"), "settings.json")))
+PATH = pathlib.Path(os.environ.get("SITE_SETTINGS", os.path.join(os.environ.get("DATA_DIR", "/opt/balance-data"), "settings.json")))
 
 # Код в <head> идёт на ВСЕ публичные страницы сайта, поэтому ограничиваем размер:
 # вставка на 100 КБ замедлит каждую страницу, а опечатка в теге сломает вёрстку

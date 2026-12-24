@@ -99,7 +99,7 @@ def cluster_of(route: str) -> str:
     адреса: структура раздела и есть структура кластеров."""
     parts = [p for p in route.split("/") if p]
     if route == "/":
-        return f"Общий спрос: перманентный макияж {site_config.CITY_IN} (брови, губы, межресничка, микроблейдинг)"
+        return f"Общий спрос: фитнес-клуб {site_config.CITY_IN} (тренажёрный зал, бассейн, групповые занятия, клубные карты)"
     if parts and parts[0] in ("privacy-policy", "terms", "consent"):
         return "Юридические документы – вне поискового продвижения"
     return "Служебная страница – из поиска закрыта"
