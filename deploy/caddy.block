@@ -1,0 +1,14 @@
+# >>> balance: стенд Balance (сеть фитнес-клубов) – сайт и кабинет. Блок ставит deploy/deploy.sh репо tema-mail/balance-fit-novyy.
+# Порт 80 у nginx (301 на https) – сертификат только через TLS-ALPN. Стенд закрыт от поисковиков.
+balance.deford.ru, admin.balance.deford.ru {
+	encode gzip zstd
+	header -Server
+	header X-Robots-Tag "noindex, nofollow"
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	reverse_proxy balance-web:8080
+}
+# <<< balance

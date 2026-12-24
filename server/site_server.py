@@ -17,6 +17,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lead_handler as lead  # noqa: E402
 import admin  # noqa: E402
+import balance_routes  # noqa: E402
+balance_routes.install(admin)  # кабинет Balance: группы страниц, свой адрес, Поведение и Позиции
 import events  # noqa: E402
 import redirects  # noqa: E402
 import site_settings  # noqa: E402

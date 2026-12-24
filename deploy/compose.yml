@@ -1,0 +1,37 @@
+# Стенд Balance на VPS FirstVDS Москва: balance.deford.ru (сайт) и admin.balance.deford.ru (кабинет).
+# Основа – deploy Анжелы. Один процесс отдаёт статику, /api/lead, /api/e и кабинет. Порты наружу не публикуются:
+# общий Caddy (/opt/caddy) ходит по сети caddy. Секреты – /opt/balance/lead.env (600), только на сервере.
+name: balance
+services:
+  balance-web:
+    image: python:3.12-alpine
+    container_name: balance-web
+    restart: unless-stopped
+    user: "10520:10520"
+    working_dir: /app
+    command: ["python3", "site_server.py"]
+    env_file: [/opt/balance/lead.env]
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      SITE_ROOT: /var/www/balance
+      DATA_DIR: /opt/balance-data
+      SITE_PORT: "8080"
+      SITE_URL: https://balance.deford.ru
+      ADMIN_HOST: admin.balance.deford.ru
+      EDITOR_REPO: tema-mail/balance-fit-novyy
+    volumes:
+      - /opt/balance/app:/app:ro
+      - /opt/balance/web:/var/www/balance:ro
+      - /opt/balance/data:/opt/balance-data
+      - /opt/balance/data/app-data:/app/data
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 256m
+    networks: [proxy]
+networks:
+  proxy:
+    name: caddy
+    external: true
