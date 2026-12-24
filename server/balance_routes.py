@@ -43,7 +43,8 @@ def install(admin) -> None:
             req.end_headers()
             req.wfile.write(body)
             return True
-        if ADMIN_HOST and on_admin and path in ("", "/"):
+        # голый корень – в кабинет; «/?se=…» – окно редактора грузит страницу сайта, его не трогаем
+        if ADMIN_HOST and on_admin and path in ("", "/") and "?" not in req.path:
             req.send_response(302)
             req.send_header("Location", "/admin")
             req.send_header("Content-Length", "0")

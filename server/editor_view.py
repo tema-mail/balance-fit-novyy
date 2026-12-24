@@ -18,11 +18,12 @@ def render() -> str:
     return (
         '<link rel="stylesheet" href="/admin/editor/assets/editor.css">'
         # кабинет EV задаёт светлый текст по умолчанию – редактору свой тёмный, иначе кнопки белые на белом
-        '<style>#site-editor{color:#1c201f;background:#fff}#site-editor select,#site-editor input,#site-editor .se-seg button:not(.on),#site-editor .se-btn:not(.se-primary){color:#1c201f}</style>'
+        '<style>#site-editor{color:#1c201f;background:#fff}#site-editor select,#site-editor input,#site-editor .se-seg button:not(.on),#site-editor .se-btn:not(.se-primary):not(.se-on){color:#1c201f}</style>'
         f'<div id="site-editor" data-repo="{REPO}" data-branch="main" data-edits="editor/edits.json" '
         'data-uploads="public/uploads/editor" data-base=""></div>'
         '<script src="/admin/editor/assets/editor.js"></script>'
     )
+# Balance: кнопка «Блоки» нажата – светлый текст на тёмном (стиль .se-on модуля site-editor).
 
 
 def static(path: str):
