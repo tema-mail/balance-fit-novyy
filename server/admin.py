@@ -23,7 +23,6 @@ from collections import defaultdict, deque
 import lead_handler as lead
 import page_seo
 import seo_map
-import tochka_a
 import metrika
 import metrika_report
 import metrika_view
@@ -235,9 +234,9 @@ def _topbar(active: str = "pages", right: str = "") -> str:
         ("editor", "/admin/editor", "Редактор"),
         ("leads", "/admin/leads", "Заявки"),
         ("metrika", "/admin/metrika", "Метрика"),
+        ("behavior", "/admin/behavior", "Поведение"),
         ("seo", "/admin/seo", "SEO-аналитика"),
         ("positions", "/admin/positions", "Позиции"),
-        ("tochka", "/admin/tochka-a", "Точка А"),
         ("recommendations", "/admin/recommendations", "Рекомендации"),  # закрыт замком (locked_view)
     )
     nav = "".join(
@@ -689,11 +688,8 @@ def handle(req) -> bool:
         return send(200, _doc("Метрика", _topbar("metrika") + body))
 
     # Базовый ЛК (владелец 11.11.2026): открыто только site_config.OPEN, остальное – замок.
-    # Точка А – только вместе с позициями и SEO-аналитикой.
     if path == "/admin/seo" and "seo" not in site_config.OPEN:
         return send(200, _doc("SEO-аналитика", _topbar("seo") + locked_view.render(**locked_view.SEO)))
-    if path == "/admin/tochka-a" and not {"tochka", "seo", "positions"} <= site_config.OPEN:
-        return send(200, _doc("Точка А", _topbar("tochka") + locked_view.render(**locked_view.TOCHKA)))
     if path == "/admin/seo":
         pages_for_map = scan_pages()
         registry = seo_map.build_registry_from_site(SITE_ROOT, [p["route"] for p in pages_for_map])
@@ -706,19 +702,13 @@ def handle(req) -> bool:
         body = seo_map.render_body(registry, extra_queries, snapshot, len(pages_for_map), google_snapshot, xmlriver_snapshot)
         return send(200, _doc("SEO-аналитика", _topbar("seo") + body))
 
-    if path == "/admin/positions":
-        # закрытый раздел – только замок (владелец 17.10.2026), открывать по слову владельца
+    # Открытые «Позиции» и «Поведение» отдают модули EV через свои маршруты Balance (шаг 3е), сюда доходит только замок.
+    if path == "/admin/positions" and "positions" not in site_config.OPEN:
         return send(200, _doc("Позиции", _topbar("positions") + locked_view.render(**locked_view.POSITIONS)))
 
     if path == "/admin/recommendations":  # закрытый раздел – только замок, данных нет (владелец 17.10.2026)
         return send(200, _doc("Рекомендации", _topbar("recommendations") + locked_view.render(**locked_view.RECOMMENDATIONS)))
 
-    if path == "/admin/tochka-a":
-        months = tochka_a.available_months()
-        month = query.get("month", [months[0] if months else ""])[0]
-        month = month if month in months else (months[0] if months else "")
-        body = tochka_a.render_body(tochka_a.load(month) if month else None, month)
-        return send(200, _doc("Точка А", _topbar("tochka") + body))
 
     if path == "/admin/leads":
         view = query.get("view", ["board"])[0]

@@ -1,15 +1,17 @@
 """Настройки сайта в одном месте: всё, что в коде эталона EV было зашито под evolutioncarservice.ru.
 
-Сервер и кабинет перенесены с EV SIBIR (~/Documents/ev-sibir/server); здесь – данные Анжелы.
+Сервер и кабинет перенесены с сервера Анжелы (~/Sites/angela-pmu-krasnodar/server, основа – EV SIBIR) и модулей EV;
+здесь – данные Balance (сеть фитнес-клубов, Краснодар).
 Секреты (пароль кабинета, токен бота, ключи API) – только в окружении, не здесь.
 """
 
 import os
 
-DOMAIN = "permanentbogatyryova.ru"
+# Боевой домен сайта; стенд – balance.deford.ru (SITE_URL в окружении).
+DOMAIN = "balance-fit.ru"
 SITE_URL = os.environ.get("SITE_URL", f"https://{DOMAIN}")
-BRAND = "Анжела Богатырёва – перманентный макияж"
-BRAND_SHORT = "Анжела Богатырёва"
+BRAND = "Balance – сеть фитнес-клубов"
+BRAND_SHORT = "Balance"
 
 # Город – для SEO-проверок и подписей кабинета. Падежи нужны в текстах.
 CITY = "Краснодар"
@@ -23,14 +25,14 @@ TZ = "Europe/Moscow"
 # Search Console: ресурс «префикс URL», подтверждение метатегом (шаг 12 плана).
 GSC_SITE = f"https://{DOMAIN}/"
 
-# Счётчик Метрики заводится на шаге 12 плана; до него – 0 («не подключён»).
-METRIKA_COUNTER = int(os.environ.get("METRIKA_COUNTER", "0") or 0)
+# Счётчик Метрики сайта balance-fit.ru (доступ на просмотр, решение 24.12.2026).
+METRIKA_COUNTER = int(os.environ.get("METRIKA_COUNTER", "71090701") or 0)
 
 # Пути внутри контейнера (тома – в deploy/compose.yml).
-SITE_ROOT = os.environ.get("SITE_ROOT", "/var/www/angela-pmu")
-DATA_DIR = os.environ.get("DATA_DIR", "/opt/angela-pmu-data")
+SITE_ROOT = os.environ.get("SITE_ROOT", "/var/www/balance")
+DATA_DIR = os.environ.get("DATA_DIR", "/opt/balance-data")
 
-# Разделы кабинета, открытые клиенту. Базовый ЛК (владелец 11.11.2026): страницы, редактор, заявки, метрика.
-# Остальное – под замком: seo (SEO-аналитика и блоки AEO/GEO/кластер в карточке страницы), positions, tochka,
-# recommendations. Точка А открывается только вместе с positions и seo – когда ведём сайт по SEO.
-OPEN = {s.strip() for s in os.environ.get("CABINET_OPEN", "pages,editor,leads,metrika").split(",") if s.strip()}
+# Разделы кабинета, открытые клиенту (Артём 24.12.2026, «полная админка по новым стандартам»): страницы, редактор,
+# заявки, метрика, поведение, SEO-аналитика, позиции (без нейросетей). Рекомендации – под замком.
+# «Точки А» в кабинетах нет с 11.12.2026.
+OPEN = {s.strip() for s in os.environ.get("CABINET_OPEN", "pages,editor,leads,metrika,behavior,seo,positions").split(",") if s.strip()}

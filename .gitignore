@@ -3,3 +3,7 @@ dist/
 .astro/
 reference/
 .DS_Store
+
+# сервер кабинета
+server/__pycache__/
+server/data/
