@@ -1,0 +1,6 @@
+---
+/** Блок страницы для редактора: пара комментариев-меток вокруг содержимого (см. src/lib/blk.ts). Разметку не меняет. */
+import { blkOpen, BLK_CLOSE } from '../lib/blk';
+const { id, name } = Astro.props as { id: string; name: string };
+---
+<Fragment set:html={blkOpen(id, name)} /><slot /><Fragment set:html={BLK_CLOSE} />

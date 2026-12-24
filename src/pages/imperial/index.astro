@@ -1,6 +1,7 @@
 ---
 /** Главная Balance Империал в новом дизайне. Тексты, фото и ссылки – со страницы Тильды (/old/imperial). */
 import Site from '../../layouts/Site.astro';
+import Blk from '../../components/Blk.astro';
 import Adv from '../../components/Adv.astro';
 import Zones from '../../components/Zones.astro';
 import CardsGrid from '../../components/CardsGrid.astro';
@@ -17,6 +18,7 @@ import { adv, zones, cards, gallery } from '../../data/imperial';
   path="imperial"
   theme="wh"
 >
+  <Blk id="hero" name="Первый экран">
   <section class="bla-wrap">
     <div class="bla-hero">
       <div class="bla-hero__text">
@@ -35,7 +37,9 @@ import { adv, zones, cards, gallery } from '../../data/imperial';
       </div>
     </div>
   </section>
+  </Blk>
 
+  <Blk id="free" name="Свобода заниматься собой">
   <section class="bla-wrap bla-sec">
     <div class="bla-free">
       <div class="bla-cover bla-free__img" data-bg="/_t/static/tild3730-3535-4137-a366-396631303033/image.png"></div>
@@ -52,12 +56,13 @@ import { adv, zones, cards, gallery } from '../../data/imperial';
       <a href="https://krasnodar.hh.ru/employer/4335874?hhtmFrom=employers_list&tab=VACANCIES" target="_blank" rel="noopener" style="background:var(--olive)"><b>Хочу работать в Balance</b><span>Смотреть вакансии</span></a>
     </div>
   </section>
+  </Blk>
 
-  <Adv items={adv} />
-  <Zones zones={zones} />
-  <Gallery images={gallery} />
-  <CardsGrid cards={cards} order={{ text: 'Оформить карту', href: '#popup:myform' }} />
-  <Guest />
-  <Contacts club="imperial" />
+  <Blk id="adv" name="Преимущества"><Adv items={adv} /></Blk>
+  <Blk id="zones" name="Фитнес-зоны"><Zones zones={zones} /></Blk>
+  <Blk id="gallery" name="Галерея"><Gallery images={gallery} /></Blk>
+  <Blk id="cards" name="Клубные карты"><CardsGrid cards={cards} order={{ text: 'Оформить карту', href: '#popup:myform' }} /></Blk>
+  <Blk id="guest" name="Гостевой визит"><Guest /></Blk>
+  <Blk id="contacts" name="Контакты"><Contacts club="imperial" /></Blk>
   <BrandFooter slot="footer" club="imperial" logo="/brand/balance-logo.svg" flat />
 </Site>

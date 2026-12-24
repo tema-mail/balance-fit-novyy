@@ -1,6 +1,7 @@
 ---
 /** Главная Balance Абрикосово в новом дизайне. Тексты, фото и ссылки – со страницы Тильды (/old/abricosovo). */
 import Site from '../../layouts/Site.astro';
+import Blk from '../../components/Blk.astro';
 import Adv from '../../components/Adv.astro';
 import Zones from '../../components/Zones.astro';
 import CardsGrid from '../../components/CardsGrid.astro';
@@ -77,6 +78,7 @@ const gallery = ['tild6133-3261-4131-a137-303865393563/Balance_abrikosovo5.jpg',
   club="abricosovo"
   path="abricosovo"
 >
+  <Blk id="hero" name="Первый экран">
   <section class="bla-wrap">
     <div class="bla-hero">
       <div class="bla-hero__text">
@@ -95,7 +97,9 @@ const gallery = ['tild6133-3261-4131-a137-303865393563/Balance_abrikosovo5.jpg',
       </div>
     </div>
   </section>
+  </Blk>
 
+  <Blk id="free" name="Свобода заниматься собой">
   <section class="bla-wrap bla-sec">
     <div class="bla-free">
       <div class="bla-cover bla-free__img" data-bg="/_t/static/tild6239-3438-4730-a533-366639653631/Rectangle_8.png"></div>
@@ -118,11 +122,12 @@ const gallery = ['tild6133-3261-4131-a137-303865393563/Balance_abrikosovo5.jpg',
       <a href="https://krasnodar.hh.ru/employer/4335874?hhtmFrom=employers_list&tab=VACANCIES" target="_blank" rel="noopener" style="background:var(--olive)"><b>Хочу работать в Balance</b><span>Смотреть вакансии</span></a>
     </div>
   </section>
+  </Blk>
 
-  <Adv items={adv} />
-  <Zones zones={zones} />
-  <Gallery images={gallery} />
-  <CardsGrid cards={cards} order={{ text: 'Оформить карту', href: '#popup:myform-abr' }} />
-  <Guest title="Вы можете записаться<br>на гостевой визит" lead="И получить специальное предложение на клубную карту.<br>Оставьте заявку. Мы вам перезвоним." tone="bla-guest--deep" />
-  <Contacts club="abricosovo" />
+  <Blk id="adv" name="Преимущества"><Adv items={adv} /></Blk>
+  <Blk id="zones" name="Фитнес-зоны"><Zones zones={zones} /></Blk>
+  <Blk id="gallery" name="Галерея"><Gallery images={gallery} /></Blk>
+  <Blk id="cards" name="Клубные карты"><CardsGrid cards={cards} order={{ text: 'Оформить карту', href: '#popup:myform-abr' }} /></Blk>
+  <Blk id="guest" name="Гостевой визит"><Guest title="Вы можете записаться<br>на гостевой визит" lead="И получить специальное предложение на клубную карту.<br>Оставьте заявку. Мы вам перезвоним." tone="bla-guest--deep" /></Blk>
+  <Blk id="contacts" name="Контакты"><Contacts club="abricosovo" /></Blk>
 </Site>
