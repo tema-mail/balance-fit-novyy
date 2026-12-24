@@ -6,12 +6,29 @@ import Guest from './Guest.astro';
 import Contacts from './Contacts.astro';
 import type { ClubId } from '../data/clubs';
 import type { Block } from '../lib/blocks';
+import { blkOpen, blkName, BLK_CLOSE } from '../lib/blk';
 
-const { blocks, club, tabsId = 't' } = Astro.props as { blocks: Block[]; club?: ClubId; tabsId?: string };
+const { blocks, club, tabsId = 't', mark = true } = Astro.props as { blocks: Block[]; club?: ClubId; tabsId?: string; mark?: boolean };
+
+// Метки блоков для редактора – только у блоков верхнего уровня (внутри вкладок блоки не помечаются).
+const KIND: Record<Block['kind'], string> = {
+  hero: 'Первый экран', head: 'Заголовок', rows: 'Текст с фото', card: 'Карточка', form: 'Форма заявки', doc: 'Документ',
+  prices: 'Цены', tabs: 'Вкладки', acc: 'Вопросы и ответы', contacts: 'Контакты', embed: 'Вставка', frame: 'Документ в окне',
+};
+const idOf = (b: Block, i: number) => ('id' in b && b.id) || (b.kind === 'rows' && b.rows[0]?.id) || `${b.kind}-${i}`;
+const textOf = (b: Block) =>
+  'title' in b ? b.title
+  : b.kind === 'rows' ? b.rows[0]?.title ?? ''
+  : b.kind === 'card' ? b.texts[0] ?? ''
+  : b.kind === 'tabs' ? b.tabs.map((t) => t.title).join(', ')
+  : b.kind === 'acc' ? b.items[0]?.title ?? ''
+  : b.kind === 'prices' ? b.tables[0]?.head[0] ?? ''
+  : '';
 const ext = (h: string) => /^https?:/.test(h);
 const attrs = (h: string) => (ext(h) ? { target: '_blank', rel: 'noopener' } : {});
 ---
 {blocks.map((b, i) => {
+  const body = (() => {
   switch (b.kind) {
     case 'hero':
       return <PageHero eyebrow={b.eyebrow} title={b.title} lead={b.lead} img={b.img} btns={b.btns} apps={b.apps} />;
@@ -73,7 +90,7 @@ const attrs = (h: string) => (ext(h) ? { target: '_blank', rel: 'noopener' } : {
           </div></div>
           {b.tabs.map((t, k) => (
             <div data-panel={`${tabsId}${i}-${k}`} class:list={{ 'is-active': k === 0 }}>
-              <Astro.self blocks={t.blocks} club={club} tabsId={`${tabsId}${i}-${k}-`} />
+              <Astro.self blocks={t.blocks} club={club} tabsId={`${tabsId}${i}-${k}-`} mark={false} />
             </div>
           ))}
         </section>
@@ -98,4 +115,7 @@ const attrs = (h: string) => (ext(h) ? { target: '_blank', rel: 'noopener' } : {
     case 'frame':
       return <section class="bla-wrap bla-sec--sm"><div class="bla-card bla-embed bla-embed--doc"><iframe src={b.src} title="Документ" loading="lazy"></iframe></div></section>;
   }
+  })();
+  if (!mark || !body) return body;
+  return <><Fragment set:html={blkOpen(idOf(b, i), blkName(KIND[b.kind], textOf(b)))} />{body}<Fragment set:html={BLK_CLOSE} /></>;
 })}
